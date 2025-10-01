@@ -1,72 +1,80 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
     <title>EventCheck</title>
-    <link rel="stylesheet" href="static/styles/main.css">
-    <link rel="stylesheet" href="static/styles/loading.css">
-</head>
-<body>
+    <link rel="stylesheet" href="static/styles/main.css" />
+    <link rel="stylesheet" href="static/styles/loading.css" />
+  </head>
+  <body onload="startup()">
     <audio id="click_sound">
-        <source src="static/sounds/click.mp3" type="audio/mpeg">
+      <source src="static/sounds/click.mp3" type="audio/mpeg" />
     </audio>
 
     <div id="background-ani" class="background-ani standard-text">
-        <img src="static/images/cb-phone.png" class="phone phone-floating" alt="Phone">
-        <div class="loader-container">
-            <div class="loader"></div>
-            <div class="dots">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-            </div>
-            <div class="loading-text">LOADING</div>
+      <img src="static/images/cb-phone.png" class="phone phone-floating" alt="Phone" />
+      <div class="loader-container">
+        <div class="loader"></div>
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
+        <div class="loading-text">LOADING</div>
+      </div>
     </div>
 
     <div id="login" class="container hidden">
-        <img src="static/images/cb.png" class="logo" alt=""><br>
-        <input id="username_input" type="text" class="textfield" placeholder="Username">
-        <input id="password_input" type="password" class="textfield" placeholder="Password">
-        <button class="button standard-text button-pink" onclick="login()">Login</button>
-        <button class="button standard-text button-beige" onclick="register()">Register</button>
+      <img src="static/images/cb.png" class="logo" alt="" /><br />
+      <input id="username_input" type="text" class="textfield" placeholder="Username" />
+      <input id="password_input" type="password" class="textfield" placeholder="Password" />
+      <button class="button standard-text button-pink" onclick="login()">Login</button>
+      <button class="button standard-text button-beige" onclick="register()">Register</button>
     </div>
 
     <div id="login-ani" class="login-ani standard-text hidden">
-        <img src="static/images/cb-phone.png" class="phone phone-jumping" alt=""><br>
+      <img src="static/images/cb-phone.png" class="phone phone-jumping" alt="" /><br />
     </div>
 
     <div id="main_window" class="mainwindow hidden standard-text">
-        <a id="main_heading">TICKETS</a>
+      <a id="main_heading">TICKETS</a>
     </div>
 
     <div id="settings_window" class="mainwindow hidden standard-text">
-        <a id="settings_heading">SETTINGS</a><br>
-        <button class="button standard-text button-red" onclick="logout()">Logout</button>
+      <a id="settings_heading">SETTINGS</a><br />
+      <button class="button standard-text button-red" onclick="logout()">Logout</button>
     </div>
 
     <div id="new_tickets_window" class="mainwindow hidden standard-text">
-        <a id="new_tickets_heading">CREATE NEW EVENT</a><br>
-        <input id="event_name_input" type="text" class="textfield" placeholder="Event Name">
-        <input id="event_time_input" type="datetime-local" class="textfield">
-        <div id="invitee-window" class="invitee-window">
-            <input type="text" class="textfield textfield-small invitee-name" placeholder="Invitee">
-            <button class="button-small standard-text button-pink" onclick="addInvitee()">+</button>
-        </div>
-        <button class="button standard-text button-pink" onclick="createNewEvent()">Create Event</button>
+      <a id="new_tickets_heading">CREATE NEW EVENT</a><br />
+      <input id="event_name_input" type="text" class="textfield" placeholder="Event Name" />
+      <input id="event_time_input" type="datetime-local" class="textfield" />
+      <div id="invitee-window" class="invitee-window">
+        <input type="text" class="textfield textfield-small invitee-name" placeholder="Invitee" />
+        <button class="button-small standard-text button-pink" onclick="addInvitee()">+</button>
+      </div>
+      <button class="button standard-text button-pink" onclick="createNewEvent()">Create Event</button>
     </div>
 
     <div id="bottombar" class="bottombar hidden">
-        <img src="static/icons/ticket.svg" class="bottomicon" id="main_window_icon" onclick="open_window('main_window')" alt="Tickets Icon">
-        <img src="static/icons/settings.svg" class="bottomicon" id="settings_window_icon" onclick="open_window('settings_window')" alt="Settings Icon">
-        <img src="static/icons/add.svg" class="bottomicon" id="new_tickets_window_icon" onclick="open_window('new_tickets_window')" alt="New Event Icon">
+      <img src="static/icons/ticket.svg" class="bottomicon" id="main_window_icon" onclick="open_window('main_window')" alt="Tickets Icon" />
+      <img
+        src="static/icons/settings.svg"
+        class="bottomicon"
+        id="settings_window_icon"
+        onclick="open_window('settings_window')"
+        alt="Settings Icon"
+      />
+      <img
+        src="static/icons/add.svg"
+        class="bottomicon"
+        id="new_tickets_window_icon"
+        onclick="open_window('new_tickets_window')"
+        alt="New Event Icon"
+      />
     </div>
-</body>
-<script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
-<script type="text/javascript" src="static/scripts/main.js"></script>
-<script>
-    
-    
-
-</script>
+  </body>
+  <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+  <script type="text/javascript" src="static/scripts/main.js"></script>
+  <script></script>
 </html>

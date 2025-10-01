@@ -43,7 +43,7 @@ pip --version
 1.  **Clone the repository:**
     ```sh
     git clone https://github.com/Ichyame/simpleQRapp.git
-    cd simple-ticket-app
+    cd simpleQRapp
     ```
 
 2.  **Create and activate a virtual environment:**

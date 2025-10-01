@@ -2,57 +2,68 @@ from flask import Flask, render_template, request, jsonify
 import random
 import string
 import json
+import pathlib
 from flask_cors import CORS
 from hashlib import sha256
 
 app = Flask(__name__)
 CORS(app)
 
-active_users = {}
-active_users_reverse = {}
+ACTIVE_USERS = {}
+ACTIVE_USERS_REVERSE = {}
+
+SCRIPT_DIR = pathlib.Path(__file__).parent
+
 
 @app.route('/')
 def home():
     return render_template('main.html')
 
+
 @app.route('/login', methods=['POST'])
 def login():
-    global active_users
+    global ACTIVE_USERS
     data = request.get_json()
+    userfile = SCRIPT_DIR / "users" / f"{data['username']}.json"
     try:
-        with open(data['username'] + ".json", 'r') as file:
+        with open(userfile, 'r') as file:
             userdata = json.load(file)
-    except:
-            return jsonify({
-                "message": "Login failed"
-            })
+    except Exception as error:
+        print(error)
+        return jsonify({
+            "message": "Login failed"
+        })
     if (userdata['password'] == sha_enconde(data['password'])):
-        if data['username'] in active_users_reverse:
-            del active_users[active_users_reverse[data['username']]]
-            del active_users_reverse[data['username']]
+        if data['username'] in ACTIVE_USERS_REVERSE:
+            del ACTIVE_USERS[ACTIVE_USERS_REVERSE[data['username']]]
+            del ACTIVE_USERS_REVERSE[data['username']]
         usertoken = generate_token()
-        active_users[usertoken] = data['username']
-        active_users_reverse[data['username']] = usertoken
+        ACTIVE_USERS[usertoken] = data['username']
+        ACTIVE_USERS_REVERSE[data['username']] = usertoken
         return jsonify({
                 "message": "Login successful",
                 "token": usertoken
         })
     return jsonify({
-    "message": "Login failed"
+        "message": "Login failed"
     })
+
 
 @app.route('/getprofile', methods=['POST'])
 def getprofile():
-    global active_users
+    global ACTIVE_USERS
 
     data = request.get_json()
-    if data['token'] in active_users:
-        with open(active_users[data['token']] + ".json", 'r') as file:
+    if data['token'] in ACTIVE_USERS:
+        userfile = SCRIPT_DIR / "users" / f"{ACTIVE_USERS[data['token']]}.json"
+
+        with open(userfile, 'r') as file:
             userdata = json.load(file)
             del userdata['password']
         return userdata
-    else :
+    else:
         return "false"
+
 
 @app.route('/register', methods=['POST'])
 def register():
@@ -60,31 +71,36 @@ def register():
 
     username = data['username']
     password = sha_enconde(data['password'])
-    
+
     new_account = {
         "username": username,
         "password": password,
         "tickets": []
     }
-    
-    with open(username + ".json", "w") as file:
-        json.dump(new_account, file, indent=4) 
+
+    userfile = SCRIPT_DIR / "users" / f"{username}.json"
+
+    with open(userfile, "w") as file:
+        json.dump(new_account, file, indent=4)
     return jsonify({
             "message": "Register successful",
             "token": generate_token()
     })
 
+
 @app.route('/createNewEvent', methods=['POST'])
 def createNewEvent():
-    global active_users
+    global ACTIVE_USERS
     data = request.get_json()
     all_errors = []
 
-    if data['token'] in active_users:
-        
+    if data['token'] in ACTIVE_USERS:
+
         for name in data['invitees']:
-            filename = name + ".json"
-            new_ticket = {"name": data['name'], "start": data['start'], "token": generate_token()}
+            filename = f"users/{name}.json"
+            new_ticket = {"name": data['name'],
+                          "start": data['start'],
+                          "token": generate_token()}
 
             try:
                 with open(filename, 'r') as file:
@@ -95,26 +111,28 @@ def createNewEvent():
                 all_errors.append("ERROR: User " + str(name) + " not found")
                 continue
 
-
             try:
                 with open(filename, 'w') as file:
                     json.dump(data, file, indent=4)
             except Exception as e:
                 print(f"Error writing to file: {e}")
                 all_errors.append("ERROR:" + str(e))
-            
+
         all_errors.append("Succesfully created event")
         return all_errors
-    else :
+    else:
         return "false"
+
 
 def sha_enconde(password):
     return sha256(password.encode('utf-8')).hexdigest()
+
 
 def generate_token():
     characters = string.ascii_letters + string.digits
     token = ''.join(random.choices(characters, k=16))
     return token
+
 
 if __name__ == '__main__':
     # app.run(host="0.0.0.0", debug=True, ssl_context='adhoc')
